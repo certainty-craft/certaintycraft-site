@@ -61,7 +61,7 @@
     bar.id = 'cc-consent-banner';
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-live', 'polite');
-    bar.setAttribute('aria-label', 'Consent to anonymous analytics / Consentement aux statistiques anonymes');
+    bar.setAttribute('aria-label', 'Consent to analytics / Consentement aux statistiques');
     // On phones the sticky nav owns the top edge, so the banner sits at the
     // bottom instead of covering Quick view / Case studies / Email me.
     var mobile = window.matchMedia && matchMedia('(max-width: 980px)').matches;
@@ -82,9 +82,9 @@
       'margin:0 0 10px;text-wrap:pretty;color:var(--ink-900,#16242a);' +
       "font:300 14.5px/1.45 var(--font-display,'Jost',sans-serif)";
     msg.textContent =
-      '\ud83d\udc4b All tracking requires consent, which is completely optional. ' +
-      'That\u2019s how it should be. / Tout suivi exige votre consentement, ' +
-      'enti\u00e8rement facultatif. Comme il se doit.';
+      '\ud83d\udc4b Analytics runs only with your consent, which is entirely optional. ' +
+      'That\u2019s how it should be. / Les statistiques ne s\u2019activent qu\u2019avec ' +
+      'votre consentement, enti\u00e8rement facultatif. Comme il se doit.';
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px';
     var btnCss =
