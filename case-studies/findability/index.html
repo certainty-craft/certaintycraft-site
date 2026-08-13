@@ -674,14 +674,14 @@
 
             <h2>The problem, precisely</h2>
             <p>Products are almost never sequenced architecture-first. They are sequenced by urgency: give us a mockup and we'll build the front end. That pressure skips the structural work of deciding how information is organized before anyone starts drawing, and the architecture gets backfilled later, or never.</p>
-            <p>Backfilled IA is expensive in a specific way. The screens get built around whatever the first mockup implied, the data model accretes to match, and by the time anyone names the entities properly, renaming them means touching everything. On a platform where the same concept was already called different things in the product and in the content, that was a real and near cost.</p>
+            <p>Backfilled IA is expensive in a specific way. The screens get built around whatever the first mockup implied, the data model accretes to match, and by the time anyone names the entities properly, renaming them means touching everything. On a platform where the same concept was already called different things in the product and in the content, that was a real cost, and a near-term one.</p>
             <h2>Architecture before interface</h2>
             <p>Under Alejandro's lead, the team defined a clear, bare-bones information architecture before front-end work began: what the entities are, what they are called, how they relate, and which surfaces they appear on. Naming decisions were made once and documented, grounded in research rather than preference. I authored a bilingual survey instrument that had schedulers rate data categories by how useful they were to an actual decision, so the structure reflected how the people using it work.</p>
             <p>This is foundational in the way that is invisible while it is happening. It does not look like progress. It looks like progress later, when everything built on top of it moves faster than it otherwise would have.</p>
             <h2>Consolidating the design system</h2>
             <p>The decision that the design system would live in one place, single source, met real resistance. The concern was reasonable: that centralizing everything would produce confusion rather than clarity, and that the overhead wouldn't pay for itself.</p>
             <p>That argument wasn't won by arguing. I moved fast and visibly through the data-model and workflow layers until the work itself made the case, and the people who had doubts came around having watched it work rather than having been told it would. That's worth naming as a technique, because it generalizes: on questions of tooling and structure, a demonstration beats a position paper almost every time.</p>
-            <p>It also had a cost. Pushing into the scheduling data model, which was another person's territory, while carrying design authority read, fairly, as stepping on toes. It also moved that work forward faster than it otherwise would have. Friction and forward motion were the same event, and I would rather name that plainly than pretend the win was frictionless.</p>
+            <p>It also had a cost. Pushing into the scheduling data model, which was another person's territory, while carrying design authority read, fairly, as stepping on toes. And it moved that work forward faster than it otherwise would have. Friction and forward motion were the same event, and I would rather name that plainly than pretend the win was frictionless.</p>
             <h2>Structure and language are the same project</h2>
             <p>The IA and the controlled vocabulary are one project seen from two angles. The 270-plus term bilingual vocabulary governing the platform data model is what keeps the architecture from drifting once product and content teams start moving independently, with entity naming enforced across both.</p>
 
@@ -721,7 +721,7 @@
             <p>The copy made it worse rather than better. A neutral toggle label implies the stakes are low. Nothing in the flow told a nurse what "visible" actually meant, to whom, or when it would take effect given their credentials might still be weeks from verified.</p>
             <h2>Renaming the problem</h2>
             <p>I argued the toggle was not a setting but a threshold: the moment personal data crosses from private to visible. Settings can have defaults. Thresholds require an act. Once the team accepted that framing, the design questions answered themselves, because you cannot default someone across a threshold on their behalf.</p>
-            <p>The redesigned copy and sequence made three things explicit at the moment of decision: what specifically becomes visible, who can see it, and how verification timing interacts with it, so a nurse isn't agreeing to something whose timing they can't see. Pre-toggle access was flagged as a consent violation rather than a UX rough edge.</p>
+            <p>The redesigned copy and sequence made three things explicit at the moment of decision: what specifically becomes visible, who can see it, and how verification timing interacts with it, so a nurse isn't agreeing to something whose timing they can't see. Pre-toggle access was flagged as a consent problem, not a UX rough edge.</p>
             <h2>A standard, not a fix</h2>
             <p>The single screen was the smaller half. The larger half was writing the product content standard the rest of the app is held to: labels, navigation, forms, helper text, errors, empty states, onboarding, confirmations, notifications and operational prompts, across both the clinician app and the agency console. It opens with a hard hierarchy:</p>
             <blockquote>
@@ -740,7 +740,7 @@
             </div>
 
             <h2>What this demonstrates</h2>
-            <p>Product content design is not the sentence at the end of the process. It's being in the room early enough to notice a control is mislabelled in a way that has legal consequences, having the vocabulary to name why, then writing the rule that stops the next twenty screens from repeating it.</p>
+            <p>Product content design is not the sentence at the end of the process. It's being in the room early enough to notice a control is mislabelled in a way that carries legal stakes, having the vocabulary to name why, then writing the rule that stops the next twenty screens from repeating it.</p>
 
             <p style="font-family:var(--font-mono,monospace);font-size:13px;line-height:1.7;color:var(--ink-500,#71828a)">Artifacts on request: the product content standard, the error and empty-state rewrite set, the consent-threshold flow rationale, the measurement framework (sanitized).</p>
           </article>
@@ -748,7 +748,7 @@
           <article data-art="employer" data-body="" style="max-width:70ch">
             <div style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-500,#71828a);margin-bottom:16px">Shopify 2021–2022 · Premier Health of America 2024–2026</div>
             <h1 style="margin:0 0 18px;font-family:var(--font-display,sans-serif);font-weight:300;font-size:clamp(30px,3.6vw,50px);line-height:1.08;letter-spacing:-.025em;color:var(--ink-900,#16242a);text-wrap:balance">Recruitment marketing with receipts</h1>
-            <p data-lede="">I've done employer brand at both ends of the market: defining the EVP for one of Canada's most watched tech employers, and fixing the unglamorous plumbing that decides whether a nurse in Manitoba ever sees your job post at all.</p>
+            <p data-lede="">I've done employer brand at both ends of the market: defining the EVP for a Canadian tech employer hiring in full public view, and fixing the unglamorous plumbing that decides whether a nurse in Manitoba ever sees your job post at all.</p>
 
             <figure data-fig="" role="img" aria-label="Two panels: what a crawler read before, an empty container, and what it reads now, a fully marked-up job posting.">
               <div data-figlabel="">what the crawler reads</div>
@@ -773,14 +773,14 @@
             </figure>
 
             <h2>Part one: Shopify, the strategy end</h2>
-            <p>Joined the employer brand marketing team as an intern in July 2021; promoted to manager in about five months. Pivotal contributor to the Employer Value Proposition from kickoff to launch, a C-suite stakeholder project. Wrote paid campaign copy for talent audiences across EMEA, APAC and the Americas, including a Singapore campaign localized from audience research showing that market valued entrepreneurship, helpfulness and impact. Coordinated cross-functional, multi-national campaign teams. Grew the employer brand LinkedIn following 76%. Led the Top Employer designation application.</p>
+            <p>Joined the employer brand marketing team as an intern in July 2021; promoted to manager in about five months. Pivotal contributor to the Employer Value Proposition from kickoff to launch, a C-suite stakeholder project. Wrote paid campaign copy for talent audiences across EMEA, APAC and the Americas, including a Singapore campaign localized from audience research showing that market valued entrepreneurship, helpfulness and impact. Coordinated cross-functional, multi-national campaign teams. Grew the employer brand LinkedIn following 76% over my tenure. Led the Top Employer designation application.</p>
             <h2>Part two: healthcare staffing, the execution end</h2>
             <p>Healthcare staffing is recruitment marketing with the difficulty turned up: multiple agency brands, regulated claims, bilingual audiences, and candidates who are chronically burned out and justifiably sceptical.</p>
             <ul>
-              <li><strong>An employer brand foundation. Five research-based nurse personas, from the overwhelmed early-career idealist to the isolated rural lifeline, each with motivations, frustrations and retention opportunities recruitment content could act on.</strong></li>
-              <li><strong>Multi-property campaigns across remarketing, search and regional ad accounts, including a Google Ads campaign that produced confirmed hires.</strong></li>
-              <li><strong>The plumbing fix. Diagnosed why job posts across three agency sites never appeared in Google for Jobs or Indeed: the applicant-tracking portals rendered in JavaScript, invisible to crawlers. Then built a biweekly AI audit agent posting structured summaries to Asana, so the problem stayed visible until it was fixed.</strong></li>
-              <li><strong>The measurement layer. UTM governance with a controlled vocabulary, and a content-to-hire attribution architecture designed to answer cost per hire by source.</strong></li>
+              <li><strong>An employer brand foundation.</strong> Five research-based nurse personas, from the overwhelmed early-career idealist to the isolated rural lifeline, each with motivations, frustrations and retention opportunities recruitment content could act on.</li>
+              <li><strong>Multi-property campaigns</strong> across remarketing, search and regional ad accounts, including a Google Ads campaign that produced confirmed hires.</li>
+              <li><strong>The plumbing fix.</strong> Diagnosed why job posts across three agency sites never appeared in Google for Jobs or Indeed: the applicant-tracking portals rendered in JavaScript, invisible to crawlers. Then built a biweekly AI audit agent posting structured summaries to Asana, so the problem stayed visible until it was fixed.</li>
+              <li><strong>The measurement layer.</strong> UTM governance with a controlled vocabulary, and a content-to-hire attribution architecture designed to answer cost per hire by source.</li>
             </ul>
             <p>I also rewrote the website copy across the company's agency brands, with the same claims compiled through the voice cascade, so seven properties stopped contradicting each other.</p>
 
