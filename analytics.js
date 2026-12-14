@@ -59,36 +59,40 @@
     if (document.getElementById('cc-consent-banner')) return;
     var bar = document.createElement('div');
     bar.id = 'cc-consent-banner';
-    bar.setAttribute('role', 'dialog');
-    bar.setAttribute('aria-live', 'polite');
+    bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Consent to analytics / Consentement aux statistiques');
-    // On phones the sticky nav owns the top edge, so the banner sits at the
-    // bottom instead of covering Quick view / Case studies / Email me.
+    // Bottom edge on every viewport: the top right corner is the header nav
+    // on the secondary pages and the portrait on the homepage.
     var mobile = window.matchMedia && matchMedia('(max-width: 980px)').matches;
+    var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     bar.style.cssText =
       'position:fixed;' +
       (mobile
         ? 'bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));'
-        : 'top:14px;right:14px;width:min(330px,calc(100vw - 28px));') +
+        : 'bottom:16px;right:16px;width:min(340px,calc(100vw - 32px));') +
       'z-index:2147483000;' +
       'padding:12px 14px 12px;border-radius:16px;' +
-      'background:rgba(255,255,255,.78);' +
+      'background:rgba(255,255,255,.9);' +
       '-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);' +
       'color:var(--ink-700,#3a4b51);border:1px solid rgba(255,255,255,.65);' +
       "font:13.5px/1.45 var(--font-body,'Mulish',system-ui,sans-serif);" +
       'box-shadow:0 6px 18px rgba(13,127,140,.14),0 20px 44px rgba(22,36,42,.12)';
     var msg = document.createElement('p');
     msg.style.cssText =
-      'margin:0 0 10px;text-wrap:pretty;color:var(--ink-900,#16242a);' +
-      "font:300 14.5px/1.45 var(--font-display,'Jost',sans-serif)";
-    msg.textContent =
+      'margin:0 0 10px;text-wrap:pretty;color:var(--ink-800,#243439);' +
+      "font:400 13px/1.5 var(--font-body,'Mulish',system-ui,sans-serif)";
+    msg.appendChild(document.createTextNode(
       '\ud83d\udc4b Analytics runs only with your consent, which is entirely optional. ' +
-      'That\u2019s how it should be. / Les statistiques ne s\u2019activent qu\u2019avec ' +
+      'That\u2019s how it should be. / '));
+    var fr = document.createElement('span');
+    fr.lang = 'fr';
+    fr.textContent = 'Les statistiques ne s\u2019activent qu\u2019avec ' +
       'votre consentement, enti\u00e8rement facultatif. Comme il se doit.';
+    msg.appendChild(fr);
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px';
     var btnCss =
-      'flex:1 1 auto;padding:7px 12px;border-radius:999px;white-space:nowrap;' +
+      'flex:1 1 auto;padding:7px 12px;min-height:' + (coarse ? '44px' : '36px') + ';border-radius:999px;white-space:nowrap;' +
       'border:1.5px solid var(--teal-600,#0d7f8c);background:rgba(255,255,255,.6);' +
       "color:var(--ink-900,#16242a);font:600 13px var(--font-body,'Mulish',system-ui,sans-serif);" +
       'cursor:pointer';
@@ -106,13 +110,14 @@
     row.appendChild(refuse);
     bar.appendChild(msg);
     bar.appendChild(row);
-    document.body.appendChild(bar);
+    // first in the document, so a keyboard reaches it before the page it overlays
+    document.body.insertBefore(bar, document.body.firstChild);
     var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced && bar.animate) {
       // One entrance, then still. The old infinite bob ran the compositor
       // for as long as the banner stayed on screen.
       var baseX = mobile ? 'translateX(-50%) ' : '';
-      var fromY = mobile ? 'translateY(8px)' : 'translateY(-8px)';
+      var fromY = 'translateY(8px)';
       bar.animate(
         [{ opacity: 0, transform: baseX + fromY }, { opacity: 1, transform: baseX + 'translateY(0)' }],
         { duration: 500, easing: 'cubic-bezier(.22,.8,.28,1)' }

@@ -84,8 +84,8 @@
           });
         }
         return h('article', { className: 'cs-preview' },
-          h('div', { 'data-eyebrow': '' }, get(['eyebrow'])),
           h('h1', {}, get(['title'])),
+          h('div', { 'data-eyebrow': '' }, get(['eyebrow'])),
           h('p', { 'data-lede': '' }, get(['lede'])),
           blocks,
           get(['artifacts_note']) ? h('p', { 'data-artifacts': '' }, get(['artifacts_note'])) : null
