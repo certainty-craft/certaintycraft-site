@@ -409,8 +409,15 @@
   @media (max-width: 720px){
     [data-hero]{grid-template-columns:minmax(0,1fr)}
     [data-heroshotwrap]{display:none !important}
-    [data-avatar]{display:block;flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--border-brand,#92ccd1);
-      background:url(img/dae-current-cutout.webp) 50% 4%/172% auto no-repeat,radial-gradient(120% 90% at 50% 16%,#f1f9f9 0%,#dcf1ed 48%,#c3e4e7 100%)}
+    /* a small version of the desktop arch. Its own asset: the full cutout has
+       the head left of centre, so a centred CSS crop pushed the face aside. */
+    [data-avatar]{display:block;flex:none;width:64px;height:80px;border-radius:999px 999px 14px 14px;border:1px solid var(--border-brand,#92ccd1);
+      background:url(img/dae-avatar-arch.webp) center bottom/cover no-repeat,radial-gradient(120% 90% at 50% 16%,#f1f9f9 0%,#dcf1ed 48%,#c3e4e7 100%)}
+    /* the two hero actions stack and fill the column; LinkedIn gets an edge
+       so it reads as a button, not a stray word on its own line */
+    [data-ctarow]{flex-direction:column;align-items:stretch !important;gap:10px !important}
+    [data-ctarow] .mp-btn{justify-content:center;width:100%}
+    [data-ctarow] .mp-btn--ghost{box-shadow:inset 0 0 0 1px var(--border-strong,#b8c3c8)}
   }
   /* the art lane introduces a composer, not a job title */
   [data-l="art"] [data-idrow]{display:none !important}
@@ -524,7 +531,8 @@
   [data-l="art"]{scrollbar-color:rgba(143,208,216,.4) transparent}
   main a:not([data-cta]):not([data-navlink]){text-underline-offset:3px}
   /* dark lane: filled buttons keep white labels */
-  [data-l="art"] a.mp-btn--primary{color:#fff !important}
+  [data-l="art"] a.mp-btn--primary,[data-l="art"] a.mp-btn--presence{color:#fff !important}
+  [data-l="art"] [data-ctarow] .mp-btn--ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 
   /* touch: every standalone link and button is a 44px target */
   @media (pointer: coarse){
@@ -673,8 +681,8 @@
               <p data-dc-tpl="94" data-lv="production" style="margin: 0px; font-size: 18px; line-height: 1.66; color: var(--ink-700,#3a4b51); text-wrap: pretty;" aria-hidden="true">Producer, end to end. The QT Podcast: 30+ guests including Lightspeed's CEO, sponsored by Canada Media Fund, Google Chrome and RBC, reaching 18% of an 8,000-person network. A six-person crew directed on a conference floor. Sound design at Judson Church, The Kitchen and the Musée des beaux-arts.</p>
               <p data-dc-tpl="95" data-lv="art" style="margin: 0px; font-size: 18px; line-height: 1.66; color: var(--ink-700,#3a4b51); text-wrap: pretty;" aria-hidden="true">Composer and sound designer for dance, theatre and installation, 2013 to now: MAI and Danse-Cité, La Chapelle, Agora de la danse, The Kitchen and Judson Church in New York, the Musée des beaux-arts de Montréal. I do this because I want to, and I would keep doing it whatever else I was hired for. The black room below is the archive.</p>
             </div>
-            <div data-dc-tpl="96" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
-              <div class="sc-host-x" data-dc-tpl="97" style="display: contents;"><a class="mp-btn mp-btn--primary mp-btn--lg " href="mailto:dae.courtney@gmail.com" data-copy="h025"><span>dae.courtney@gmail.com</span></a></div>
+            <div data-dc-tpl="96" data-ctarow="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+              <div class="sc-host-x" data-dc-tpl="97" style="display: contents;"><a class="mp-btn mp-btn--presence mp-btn--lg " href="mailto:dae.courtney@gmail.com" data-copy="h025"><span>dae.courtney@gmail.com</span></a></div>
               <div class="sc-host-x" data-dc-tpl="98" style="display: contents;"><a class="mp-btn mp-btn--ghost mp-btn--lg " href="https://www.linkedin.com/in/dae-courtney" data-copy="h026"><span>LinkedIn</span></a></div>
             </div>
           </div>
@@ -1618,8 +1626,8 @@
               <p data-lv="production" style="margin:0;font-size:18px;line-height:1.66;color:var(--ink-700,#3a4b51);text-wrap:pretty">Producer, end to end. The QT Podcast: 30+ guests including Lightspeed's CEO, sponsored by Canada Media Fund, Google Chrome and RBC, reaching 18% of an 8,000-person network. A six-person crew directed on a conference floor. Sound design at Judson Church, The Kitchen and the Musée des beaux-arts.</p>
               <p data-lv="art" style="margin:0;font-size:18px;line-height:1.66;color:var(--ink-700,#3a4b51);text-wrap:pretty">Composer and sound designer for dance, theatre and installation, 2013 to now: MAI and Danse-Cité, La Chapelle, Agora de la danse, The Kitchen and Judson Church in New York, the Musée des beaux-arts de Montréal. I do this because I want to, and I would keep doing it whatever else I was hired for. The black room below is the archive.</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
-              <x-import component-from-global-scope="CertaintyCraftDesignSystem_c821be.Button" from="_ds/certainty-craft-design-system-c821bebe-8c74-4e5f-8d85-a76d4e6652da/_ds_bundle.js" as="a" href="mailto:dae.courtney@gmail.com" variant="primary" size="lg" hint-size="auto,48px" data-copy="h025">dae.courtney@gmail.com</x-import>
+            <div data-ctarow="" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+              <x-import component-from-global-scope="CertaintyCraftDesignSystem_c821be.Button" from="_ds/certainty-craft-design-system-c821bebe-8c74-4e5f-8d85-a76d4e6652da/_ds_bundle.js" as="a" href="mailto:dae.courtney@gmail.com" variant="presence" size="lg" hint-size="auto,48px" data-copy="h025">dae.courtney@gmail.com</x-import>
               <x-import component-from-global-scope="CertaintyCraftDesignSystem_c821be.Button" from="_ds/certainty-craft-design-system-c821bebe-8c74-4e5f-8d85-a76d4e6652da/_ds_bundle.js" as="a" href="https://www.linkedin.com/in/dae-courtney" variant="ghost" size="lg" hint-size="auto,48px" data-copy="h026">LinkedIn</x-import>
             </div>
           </div>
